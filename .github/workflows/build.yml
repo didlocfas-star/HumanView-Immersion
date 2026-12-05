@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Версия релиза (например: 1.1.0)'
+        description: 'Version'
         required: true
-        default: '1.1.0'
+        default: '1.2.0'
 
 permissions:
   contents: write
@@ -32,7 +32,6 @@ jobs:
       - name: Extract HumanView sources
         run: |
           ZIP_FILE=$(ls -t *.zip | head -n 1)
-          echo "Распаковка: $ZIP_FILE"
           unzip -q "$ZIP_FILE" -d project
           test -f project/build.gradle
 
@@ -40,10 +39,16 @@ jobs:
         working-directory: project
         run: gradle --no-daemon build
 
+      - name: Upload compiled JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: HumanView-Immersion-JAR
+          path: project/build/libs/*.jar
+          if-no-files-found: error
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.event.inputs.version }}
           name: HumanView Immersion v${{ github.event.inputs.version }}
-          files: project/build/lib
-          s/*.jar
+          files: project/build/li
