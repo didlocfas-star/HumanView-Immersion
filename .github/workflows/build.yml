@@ -51,4 +51,5 @@ jobs:
         with:
           tag_name: v${{ github.event.inputs.version }}
           name: HumanView Immersion v${{ github.event.inputs.version }}
-          files: project/build/li
+          files: project/build/libs/*.jar
+          
